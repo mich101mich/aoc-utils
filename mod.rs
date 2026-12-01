@@ -399,3 +399,7 @@ pub fn detect_increment_loop<T: Hash + std::cmp::Eq>(
     }
     x + offset.unwrap_or(0)
 }
+
+// dummy usings for dependencies so they don't show up as unused
+type _NomType = nom::Check;
+type _PermType = permutohedron::Heap<'static, isize, usize>;
