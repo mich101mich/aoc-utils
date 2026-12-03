@@ -102,7 +102,7 @@ impl<T> Grid<T> {
     pub fn grid_iter_mut(&mut self) -> impl Iterator<Item = &mut T> {
         self.0.iter_mut().flat_map(|r| r.iter_mut())
     }
-    pub fn grid_iter_index(&self) -> impl Iterator<Item = (Point, &T)> {
+    pub fn grid_iter_index(&self) -> impl Iterator<Item = (Point, &T)> + Clone {
         self.0
             .iter()
             .enumerate()
@@ -439,7 +439,7 @@ impl Grid<bool> {
     pub fn count(&mut self) -> usize {
         self.count_with(|t| *t)
     }
-    pub fn pos_iter(&self) -> impl Iterator<Item = Point> + '_ {
+    pub fn pos_iter(&self) -> impl Iterator<Item = Point> + Clone + '_ {
         self.grid_iter_index().filter_map(|(p, t)| t.then_some(p))
     }
 }
